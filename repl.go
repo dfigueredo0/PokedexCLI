@@ -10,7 +10,6 @@ import (
 )
 
 type config struct {
-	commands 	 map[string]cliCommand	
 	pokeapiClient	 pokeapi.Client
 	nextLocationsURL *string
 	prevLocationsURL *string
@@ -60,6 +59,11 @@ func getCommands() map[string]cliCommand {
 			desc: "View details about a caught Pokemon",
 			callback: commandInspect,
 		},
+		"pokedex": {
+			name: "pokedex",
+			desc: "See all pokemon you have caught",
+			callback: commandPokedex,
+		},
 	}
 }
 
@@ -88,7 +92,7 @@ func startRepl(cfg *config) {
 			args = words[1:]
 		}
 
-		command, ok := cfg.commands[commandName]
+		command, ok := getCommands()[commandName]
 		if !ok {
 			fmt.Println("Unknown Command")
 			continue

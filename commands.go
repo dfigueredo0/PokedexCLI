@@ -18,7 +18,7 @@ func commandHelp(cfg *config, args ...string) error {
 	fmt.Println("Welcome to the Pokedex!")
 	fmt.Println("Usage:")
 	fmt.Println()
-	for _, cmd := range cfg.commands {
+	for _, cmd := range getCommands() {
 		fmt.Printf("%s: %s\n", cmd.name, cmd.desc)
 	}
 	fmt.Println()
@@ -128,3 +128,12 @@ func commandInspect(cfg *config, args ...string) error {
 	}
 
 	return nil
+}
+
+func commandPokedex(cfg *config, args ...string) error {
+	fmt.Println("Your Pokedex:")
+	for _, p := range cfg.caughtPokemon {
+		fmt.Printf(" - %s\n", p.Name)
+	}
+	return nil
+}
